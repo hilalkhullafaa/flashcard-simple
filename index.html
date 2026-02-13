@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minna no Nihongo Pro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Daftar Bab</h2>
+        <button class="close-btn" onclick="toggleSidebar()">&times;</button>
+      </div>
+      <ul class="chapter-list" id="chapterList"></ul>
+    </nav>
+
+    <div class="main-content">
+      <header>
+        <div class="header-left">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <h1 id="headerTitle">BAB 1</h1>
+        </div>
+
+        <div class="header-right">
+          <span class="global-label">Total Progress</span>
+          <div class="global-count" id="headerGlobalCount">0 / 0</div>
+          <div class="header-progress-bg">
+            <div class="header-progress-fill" id="headerProgressBar"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="stats-container">
+        <div class="progress-text">
+          <span id="progressText">0 / 0 Diingat</span>
+          <span id="percentageText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div id="flashcard-mode">
+        <div class="scene">
+          <div class="card" onclick="flipCard()">
+            <div class="card__face card__face--front">
+              <div class="status-badge" id="statusBadge" style="display: none">
+                ✅ Sudah Ingat
+              </div>
+              <div class="jp-word" id="kanjiText">...</div>
+              <div class="jp-kana" id="kanaText">...</div>
+              <div class="hint-text">(Ketuk untuk arti)</div>
+            </div>
+            <div class="card__face card__face--back">
+              <div class="id-meaning" id="meaningText">...</div>
+              <div class="romaji" id="romajiText">...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-nav" onclick="prevCard()">&#8592;</button>
+          <button class="btn-action" id="btnMark" onclick="toggleRemember()">
+            Belum Ingat
+          </button>
+          <button class="btn-nav" onclick="nextCard()">&#8594;</button>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 30px">
+          <button class="btn-quiz-start" onclick="startQuiz()">
+            📝 Mulai Kuis Bab Ini
+          </button>
+          <button class="btn-shuffle" onclick="toggleShuffle()">
+            🔀 Acak Kartu
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-mode" style="display: none">
+        <div class="quiz-card">
+          <div class="quiz-header">
+            <span id="quizQuestionCount">Soal 1/10</span>
+            <span id="quizScore">Skor: 0</span>
+          </div>
+          <div class="quiz-question">
+            <h2 id="quizQuestionText">...</h2>
+          </div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div id="quizFeedback" class="quiz-feedback"></div>
+          <button class="btn-quiz-close" onclick="stopQuiz()">
+            Keluar Kuis
+          </button>
+        </div>
+      </div>
+
+      <footer>
+        <p>Created by <b>HILKA</b> | Minna no Nihongo Study Tool</p>
+      </footer>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

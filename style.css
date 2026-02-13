@@ -1,0 +1,502 @@
+:root {
+  --primary: #0062a4;
+  --success: #27ae60;
+  --secondary: #2c3e50;
+  --sidebar-bg: #1e272e;
+  --bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  margin: 0;
+  /* display: flex; Layout Flexbox */
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+}
+
+/* --- SIDEBAR STYLING --- */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--sidebar-bg);
+  color: white;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar-header {
+  padding: 20px;
+  background: #151b20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  display: none;
+  cursor: pointer;
+}
+
+.chapter-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.chapter-list li {
+  border-bottom: 1px solid #333;
+}
+
+.chapter-btn {
+  width: 100%;
+  padding: 15px 20px;
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  /* Flexbox untuk memisahkan Teks Bab dan Angka Progress */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chapter-btn:hover {
+  background: #333;
+  color: white;
+}
+
+.chapter-btn.active {
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  border-left: 5px solid #c0c0c0;
+}
+
+/* Style untuk angka progress di sidebar */
+.chapter-count {
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+  color: #aaa;
+}
+
+.chapter-btn.active .chapter-count {
+  color: white;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* --- MAIN CONTENT --- */
+.main-content {
+  margin-left: var(--sidebar-width);
+  width: 100%;
+  transition: margin-left 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* background-color: red; */
+}
+
+header {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+/* Bagian Kiri Header */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-btn {
+  position: static;
+  /*Resetposisiabsolutelama*/
+  display: none;
+  /*Defaulthiddendidesktop*/
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Bagian Kanan Header (Global Stats) */
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 100px;
+}
+
+.global-label {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  margin-bottom: 2px;
+}
+
+.global-count {
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.header-progress-bg {
+  width: 100px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.2); /* Warna gelap transparan */
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.header-progress-fill {
+  height: 100%;
+  background: #fff; /* Warna putih agar kontras dengan header merah */
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+/* --- COMPONENTS (Sama seperti sebelumnya) --- */
+.stats-container {
+  width: 90%;
+  max-width: 300px;
+  margin: 20px 0;
+}
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 5px;
+}
+.progress-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: #ddd;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--success);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.scene {
+  width: 300px;
+  height: 400px;
+  perspective: 1000px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+}
+.card.is-flipped {
+  transform: rotateY(180deg);
+}
+.card__face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  background: var(--card-bg);
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.card__face--front {
+  border: 2px solid var(--primary);
+}
+.card__face--back {
+  background-color: var(--primary);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.jp-word {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--secondary);
+  margin-bottom: 10px;
+}
+.jp-kana {
+  font-size: 1.5rem;
+  color: #555;
+}
+.hint-text {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: #999;
+}
+.id-meaning {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+.romaji {
+  margin-top: 10px;
+  font-style: italic;
+  opacity: 0.8;
+}
+.status-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--success);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+}
+button:active {
+  transform: scale(0.95);
+}
+.btn-nav {
+  background: white;
+  color: var(--secondary);
+  width: 50px;
+  /* background-color: red; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-action {
+  flex-grow: 1;
+  min-width: 120px;
+  background: #ddd;
+  color: #333;
+}
+.btn-action.active {
+  background: var(--success);
+  color: white;
+}
+.btn-quiz-start {
+  background: var(--secondary);
+  color: white;
+  width: 300px;
+  margin: 0 auto 10px auto;
+  display: block;
+}
+.btn-shuffle {
+  background: #f39c12;
+  color: white;
+  font-size: 0.9rem;
+}
+
+/* QUIZ STYLES */
+.quiz-card {
+  width: 320px;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  margin-top: 20px;
+}
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #777;
+}
+.quiz-question h2 {
+  color: var(--secondary);
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option-btn {
+  padding: 15px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 1rem;
+  transition: 0.2s;
+  cursor: pointer;
+  border: none;
+}
+.option-btn:hover {
+  background: #e0e0e0;
+}
+.option-btn.correct {
+  background: var(--success);
+  color: white;
+}
+.option-btn.wrong {
+  background: var(--primary);
+  color: white;
+}
+.quiz-feedback {
+  margin: 15px 0;
+  font-weight: bold;
+  height: 20px;
+}
+.btn-quiz-close {
+  margin-top: 10px;
+  background: transparent;
+  color: #999;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+footer {
+  margin-top: auto; /* Mendorong footer ke bawah jika konten sedikit */
+  padding: 20px;
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  border-top: 1px solid #eee;
+  width: 100%;
+  background-color: #f9f9f9;
+}
+
+footer b {
+  color: var(--secondary-); /* Memberi warna merah pada nama HILKA */
+  font-weight: 700;
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 250px;
+  } /* Hide sidebar */
+  .sidebar.active {
+    transform: translateX(0);
+  } /* Show sidebar */
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .menu-btn {
+    display: block;
+    height: 50px;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+    -webkit-border-radius: 100%;
+    -moz-border-radius: 100%;
+    -ms-border-radius: 100%;
+    -o-border-radius: 100%;
+  }
+
+  /* Perkecil sedikit di HP */
+  .header-progress-bg {
+    width: 80px;
+  }
+  h1 {
+    font-size: 1.4rem;
+  }
+  .global-label {
+    display: none;
+  } /* Sembunyikan label "Total Progress" di HP biar hemat tempat */
+}
+.close-btn {
+  display: block;
+}
+
+/* Overlay Gelap saat menu buka */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 900;
+  display: none;
+}
+.overlay.active {
+  display: block;
+}
+
+.scene {
+  width: 85vw;
+  height: 55vh;
+}
+.btn-quiz-start {
+  width: 85vw;
+}
+.quiz-card {
+  width: 85vw;
+}
